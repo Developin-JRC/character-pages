@@ -2,7 +2,7 @@ let page = 1;
 const statusText = document.getElementById("status");
 const results = document.getElementById("results");
 const pageLabel = document.getElementById("page-label");
-const prevButton = document.getElementById("pprev-btn");
+const prevButton = document.getElementById("prev-btn");
 const nextButton = document.getElementById("next-btn");
 
 async function loadPage() {
@@ -21,11 +21,12 @@ async function loadPage() {
 
         const data = await response.json();
         console.log(data);
+        
         const totalPages = Math.ceil(data.info.count / 20);
         console.log(totalPages); 
-        pageLabel.textContent = `Page ${page} of ${totalPages}`;
-        prevButton.ariaDisabled = page === 1;
-        nextButton.ariaDisabled = page === totalPages;  
+        pageLabel.textContent = `Page ${page} of ${totalPages}`; //label shows page 1 of 42
+        prevButton.disabled = page === 1; //disable previous button if page = 1
+        nextButton.disabled = page === totalPages;  //disable next button if preached the last page 
         statusText.textContent = "";
         showCards(data.results); //call showCards with the list of characters.
 
@@ -82,5 +83,3 @@ function showCards(characters) {
 }
 
 loadPage();
-
-//page = 2;
